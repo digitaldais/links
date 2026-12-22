@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Links | Digital Dais</title>
+  <meta name="description" content="Everything from Digital Dais in one place.">
+
+  <!-- the two fonts, loaded from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Montserrat:wght@500;700;800&display=swap">
+
+  <style>
+    /* ---- YOUR COLOURS: change these and the whole page follows ---- */
+    :root {
+      --ground: #c1c9aa;   /* sage: the page behind everything */
+      --ink:    #4b4626;   /* dark olive: words on lighter colours */
+      --accent: #6a7148;   /* olive: the standout colour */
+      --soft:   #eecfc7;   /* blush */
+      --pop:    #ce998a;   /* terracotta: outlines and shadows (too pale to put small words on) */
+      --cream:  #f4efe8;   /* cream: stripes, and words on olive */
+
+      /* ---- YOUR TWO FONTS ---- */
+      --font-display: "Lora", "Iowan Old Style", Georgia, serif;
+      --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 16px; font-weight: 700; line-height: 1.4; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+
+    /* the moving ribbon across the top (it pauses when you hover or tap) */
+    .ribbon { overflow: hidden; background: var(--accent); color: #fff; }
+    .ribbon-words { display: flex; width: max-content; padding: 11px 0; font-size: 14px; font-weight: 700; line-height: 1.4; white-space: nowrap; animation: slide 45s linear infinite; }
+    .ribbon-words span::after { content: "•"; margin: 0 14px; }
+    .ribbon:hover .ribbon-words { animation-play-state: paused; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+    .read-out { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    .page { max-width: 440px; margin: 0 auto; padding: 22px 20px 40px; text-align: center; }
+    .brand { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 400; }
+
+    /* the arched photo, with its sticker */
+    .portrait { position: relative; width: 234px; margin: 16px auto 0; }
+    .photo { width: 234px; height: 260px; object-fit: cover; object-position: 13% 0; border: 4px solid var(--cream); border-radius: 117px 117px 22px 22px; box-shadow: 9px 9px 0 var(--accent); }
+    .sticker { position: absolute; display: grid; place-items: center; width: 72px; height: 72px; font-size: 34px; line-height: 1; background: var(--soft); border: 3px solid var(--cream); border-radius: 50%; box-shadow: 3px 4px 0 var(--pop); }
+    .portrait .sticker { right: -34px; top: 34px; transform: rotate(12deg); }
+
+    /* the little emoji stickers on the cards */
+    .card .sticker { top: -20px; width: 58px; height: 58px; font-size: 28px; }
+    .card--train .sticker { right: -10px; transform: rotate(10deg); }
+    .card--main .sticker { left: -10px; transform: rotate(-12deg); }
+    .card--call .sticker { right: -10px; transform: rotate(12deg); background: var(--ground); box-shadow: 3px 4px 0 var(--pop); }
+    /* the cut-out photos peeking over the top of a card */
+    .peek { position: absolute; bottom: calc(100% + 3px); left: 30px; height: auto; max-width: none; }
+    .card--train { margin-top: 92px; }
+    .card--train .peek { width: 142px; }
+    .card--call.card { margin-top: 104px; }
+    .card--call .peek { width: 196px; left: 26px; }
+    .pop { animation: pop .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+    @keyframes pop { from { scale: 0; rotate: -50deg; } to { scale: 1; rotate: 0deg; } }
+
+    .hello { margin: 24px 0 0; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(40px, 13vw, 54px); line-height: 1.05; letter-spacing: -0.02em; }
+    h1 { margin: 10px auto 0; font-family: var(--font-display); font-size: clamp(16px, 5.3vw, 23px); font-weight: 400; line-height: 1.24; text-wrap: balance; }
+
+    /* the cards */
+    .links { display: grid; gap: 28px; margin: 32px 0 0; }
+    .card { position: relative; display: block; text-decoration: none; border-radius: 24px; transition: transform .2s ease; }
+    .card:hover { transform: translateY(-4px) rotate(-.6deg); }
+    .card:active { transform: translateY(3px) scale(.98); }
+    .go { display: inline-block; margin: 16px 0 0; padding: 12px 24px; font-size: 15px; font-weight: 800; border-radius: 999px; }
+    .sub { display: block; font-size: 15px; text-wrap: balance; }
+
+    /* 1. the free training: plain cream with a terracotta edge */
+    .card--train { padding: 22px 16px 26px; background: var(--cream); border: 3px solid var(--pop); box-shadow: 8px 8px 0 var(--pop); }
+    .card--train .panel { padding: 0; border: 0; background: none; }
+    .panel { display: block; padding: 32px 12px 22px; background: var(--cream); border: 2px solid var(--pop); border-radius: 16px; }
+    .tag { display: inline-block; margin: 0 0 16px; transform: rotate(-3deg); padding: 9px 20px; white-space: nowrap; font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: #fff; border-radius: 999px; }
+    .card--train .big { display: block; margin: 0 0 10px; font-size: clamp(22px, 7.4vw, 33px); font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; color: var(--accent); }
+    .card--train .go { background: var(--accent); color: #fff; }
+
+    /* 2. BIZFLUENCER: its own wavy branding */
+    .card--main { padding: 50px 14px 22px; color: var(--ink); border: 3px solid var(--cream); box-shadow: 8px 8px 0 var(--pop); background: #eae3dd url("images/bizfluencer-waves.svg") 50% 38% / cover no-repeat; }
+    .card--main .big { display: block; margin: 0 0 30px; font-size: clamp(29px, 9.7vw, 42px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: var(--accent); }
+    .card--main .big small { font-size: .36em; font-weight: 500; vertical-align: super; letter-spacing: 0; }
+    .card--main .panel { padding: 18px 12px 20px; border: 0; }
+    .card--main .go { background: var(--accent); color: #fff; }
+
+    /* 3. the call: a speech bubble */
+    .card--call { padding: 28px 18px 26px; margin-bottom: 22px; background: var(--soft); border: 3px solid var(--cream); box-shadow: 8px 8px 0 var(--accent); }
+    .card--call::after { content: ""; position: absolute; left: 46px; bottom: -25px; width: 34px; height: 25px; background: var(--soft); clip-path: polygon(0 0, 100% 0, 12% 100%); }
+    .card--call .big { display: block; margin: 0 0 8px; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(29px, 9vw, 39px); line-height: 1.05; letter-spacing: -0.02em; }
+    .card--call .go { background: var(--accent); color: #fff; }
+
+    .foot { margin: 34px 0 0; font-size: 13px; font-weight: 500; }
+
+    /* very small phones */
+    @media (max-width: 345px) { .go { padding: 12px 16px; } }
+
+    /* people who have asked their device for less motion get none */
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover, .card:active { transform: none; } .pop, .ribbon-words { animation: none; } }
+  </style>
+</head>
+<body>
+  <!-- THE RIBBON: the same words 20 times so it loops without a gap. The first line is the one that gets read out. -->
+  <p class="read-out">Your IG Coach bestie</p>
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-words">
+    <span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span><span>Your IG Coach bestie</span>
+  </div></div>
+
+  <main class="page">
+    <p class="brand">Digital Dais</p>
+
+    <div class="portrait">
+      <img class="photo" src="images/daisy.jpg" alt="Daisy blowing a kiss in sunglasses and a fluffy coat, on a sunny street of white townhouses" width="234" height="260">
+      <span class="sticker" aria-hidden="true">🫦</span>
+    </div>
+
+    <p class="hello">Hi, I'm Daisy</p>
+    <h1>I help service provider babes sign more <span style="white-space: nowrap">high-ticket</span> clients by posting the right content on Instagram.</h1>
+
+    <nav class="links" aria-label="Links">
+
+      <a class="card card--train" href="https://learn.digitaldais.co.uk/">
+        <img class="peek" src="images/peek-training.png" alt="" width="142" height="110">
+        <span class="sticker" aria-hidden="true">🗓️</span>
+        <span class="tag">Free Training</span>
+        <span class="panel">
+          <span class="big">30 Days to <span style="white-space: nowrap">Fully Booked</span></span>
+          <span class="sub">Learn the content strategy that nobody taught you</span>
+          <span class="go">Watch the free training <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+
+      <a class="card card--main" href="https://join.digitaldais.co.uk">
+        <span class="sticker" aria-hidden="true">💸</span>
+        <span class="big">BIZFLUENCER<small>™</small></span>
+        <span class="panel">
+          <span class="sub">The 12-week live programme that turns your Instagram into <span style="white-space: nowrap">high-ticket</span> enquiries</span>
+          <span class="go">Take a look <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+
+      <a class="card card--call" href="https://tidycal.com/digitaldais/enquiry-chat">
+        <img class="peek" src="images/peek-call.png" alt="" width="196" height="115">
+        <span class="sticker" aria-hidden="true">💻</span>
+        <span class="big">Wanna make it official?</span>
+        <span class="sub">Book a free 30-min call with me to find your <span style="white-space: nowrap">perfect-fit</span> support</span>
+        <span class="go">Pick a time <span aria-hidden="true">→</span></span>
+      </a>
+
+    </nav>
+
+    <p class="foot">&copy; <span id="year">2026</span> Digital Dais &middot; <a href="https://learn.digitaldais.co.uk/privacy.html">Privacy policy</a></p>
+  </main>
+
+  <script>
+    // the year in the bottom line keeps itself up to date
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // each emoji sticker pops in the first time it comes into view
+    if ('IntersectionObserver' in window) {
+      var watcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('pop'); watcher.unobserve(entry.target); }
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('.sticker').forEach(function (sticker) { watcher.observe(sticker); });
+    }
+  </script>
+</body>
+</html>
